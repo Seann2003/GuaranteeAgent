@@ -69,3 +69,4 @@ class Simulation(Request):
     priceShocksBps: dict[Literal["mockUSDC"], Bps]
     dependencies: list[Dependency] = Field(default_factory=list, max_length=56)
     guaranteeCapBps: Bps = 10000
+    marketReferenceBlock: Annotated[str, Field(pattern=r"^[1-9][0-9]{0,10}$")] | None = None

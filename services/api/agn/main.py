@@ -10,7 +10,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 from web3.exceptions import ContractLogicError, Web3Exception
 
-from . import chain, finance, simulations
+from . import chain, finance, simulations, uniswap
 from .models import AgentRegistration, Demo, Policy
 from .storage import agents, bearer, db, deployment, digest, require_org, scope
 
@@ -130,4 +130,5 @@ def update_policy(identifier: UUID, body: Policy, org=Depends(scope), connection
 
 router.include_router(finance.router)
 router.include_router(simulations.router)
+router.include_router(uniswap.router)
 app.include_router(router)

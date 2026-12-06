@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from psycopg.types.json import Jsonb
 
+from . import uniswap
 from .models import Simulation
 from .planner import Donor, allocate
 from .storage import as_agent_map, db, scope
@@ -98,7 +99,7 @@ def simulate(inputs, people):
 @router.post("/simulations", status_code=202)
 def start(body: Simulation, org=Depends(scope), connection=Depends(db)):
     people = list(as_agent_map(connection, org))
-    inputs = body.model_dump(mode="json")
+    inputs = body.model_dump(mode="json", exclude_none=True)
     identifiers = set(inputs["initialDefaultAgentIds"])
     for link in inputs["dependencies"]:
         if link["providerId"] == link["dependentId"]:
@@ -106,6 +107,11 @@ def start(body: Simulation, org=Depends(scope), connection=Depends(db)):
         identifiers.update((link["providerId"], link["dependentId"]))
     if not identifiers <= set(people):
         raise HTTPException(404, "Scenario agent not found")
+    if body.marketReferenceBlock is not None:
+        market = uniswap.reference(int(body.marketReferenceBlock))
+        if inputs["priceShocksBps"].get("mockUSDC") != market["scenarioShockBps"]:
+            raise HTTPException(422, "The scenario shock differs from the selected Uniswap market reference")
+        inputs["marketReference"] = market
     metrics, trace, edges = simulate(inputs, people)
     comparisons = {method: simulate({**inputs, "strategy": method}, people)[0]
                    for method in ("isolated", "fixed", "guarded_proportional", "risk_scored")}
@@ -136,15 +142,25 @@ def read(run_id: UUID, org=Depends(scope), connection=Depends(db)):
             "assumptions": ASSUMPTIONS, **row["metrics"]}
 
 
+def replay_payloads(connection, org, run_id, after=0):
+    get_run(connection, org, run_id)
+    rows = connection.execute(
+        "SELECT payload FROM replay_events WHERE run_id = %s AND seq > %s ORDER BY seq",
+        (run_id, after),
+    ).fetchall()
+    return [dict(row["payload"], runId=str(run_id)) for row in rows]
+
+
+@router.get("/simulations/{run_id}/trace")
+def trace(run_id: UUID, org=Depends(scope), connection=Depends(db)):
+    return replay_payloads(connection, org, run_id)
+
+
 @router.get("/simulations/{run_id}/events")
 def events(run_id: UUID, last_event_id: int = Header(default=0, ge=0),
            org=Depends(scope), connection=Depends(db)):
-    get_run(connection, org, run_id)
-    rows = connection.execute(
-        "SELECT seq, payload FROM replay_events WHERE run_id = %s AND seq > %s ORDER BY seq",
-        (run_id, last_event_id),
-    ).fetchall()
+    payloads = replay_payloads(connection, org, run_id)
     return StreamingResponse(
-        (f"id: {row['seq']}\ndata: {json.dumps(dict(row['payload'], runId=str(run_id)))}\n\n" for row in rows),
+        (f"id: {event['seq']}\ndata: {json.dumps(event)}\n\n" for event in payloads),
         media_type="text/event-stream",
     )
