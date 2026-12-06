@@ -41,3 +41,9 @@ The demo uses one organization bearer credential per session and Anvil's ephemer
 ## Animated 3D demo recording
 
 Agents now react to replay events while their bases stay in place. Playback controls sit above the scene, with the current event and camera instructions in view. Production build, lint, typecheck and all three independent browser workflows passed after the change. A live Chromium capture verified camera orbit, visible motion during playback, and a stable canvas after pausing. Live recordings cover mock-token settlement and the synthetic 3D cascade. They are stored in Git-ignored output directories. [Playwright video documentation](https://playwright.dev/docs/videos), [React Three Fiber frame hooks](https://r3f.docs.pmnd.rs/api/hooks).
+
+## Agentic Markets integration
+
+The Uniswap v3 adapter reads the official WETH/USDC pool at a finalized Ethereum block. The Risk Lab can use the absolute observed movement as a synthetic downside and retain the exact prices, pool, and block in exported runs. Chromium verified source data against a separate Ethereum RPC and confirmed the Anvil block stayed unchanged during reference and simulation. The full verification gate passed 31 cases during the integration. The browser consumes a JSON trace backed by the same replay rows as the SSE endpoint.
+
+Submission screenshots, generated artwork, and recordings are kept in Git-ignored output directories.

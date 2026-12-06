@@ -29,6 +29,21 @@ Open `http://127.0.0.1:3000` for the dashboard, and `http://127.0.0.1:8000/healt
 
 Next.js serves the UI and proxies same-origin API calls to FastAPI. Alembic manages native PostgreSQL schema changes. Foundry validates Solidity state transitions, and the browser tests query Anvil directly for bytecode, receipts, token balances and vault positions. Each verification run provisions a separate PostgreSQL cluster and Anvil process on unused loopback ports. It exercises a migration round trip, repeated seed, API restarts, full research runs, and Playwright against a production web build. Both independent acceptance and app-owned suites must produce passing cases. Reports, service logs, research results and screenshots go under `test-results/verify-*/`. [Next.js App Router](https://nextjs.org/docs/app), [PostgreSQL initdb](https://www.postgresql.org/docs/17/app-initdb.html), [Foundry Anvil](https://www.getfoundry.sh/reference/anvil/anvil), [Playwright reports](https://playwright.dev/docs/test-reporters).
 
+## ETHGlobal Agentic Markets Uniswap integration
+
+The original local MVP is commit `4c36b7e`. The Agentic Markets work adds the read-only Uniswap data adapter and validation in `9d1aad9` and the Risk Lab controls and replay provenance in `4b22267`. Live lending continues to use the original local mock-token contracts.
+
+1. Create a demo and open **Risk Lab**. Choose an initial default or select **Load cascade scenario**.
+2. Select **Read Uniswap market**. The dashboard shows the latest finalized Ethereum block, the WETH/USDC one-hour geometric mean price, and its change from the preceding hour.
+3. Select **Use market move as haircut**, then **Run simulation**. The simulator treats the magnitude of the observed move as a hypothetical downside, even after a rising market, with a maximum haircut of 100%. Changing the haircut slider returns to a manual scenario.
+4. Use **Export run** to retrieve the source block, pool, prices, and trace. Replay uses the input saved with the run.
+
+The adapter discovers the 0.05% WETH/USDC pool from the official v3 factory at the same finalized block that it uses for `observe([7200, 3600, 0])`. It uses a public Ethereum RPC by default. Set `AGN_UNISWAP_RPC_URL` in your shell before launch to use a different Ethereum mainnet RPC. The integration uses read-only calls. The market reference only informs synthetic collateral haircuts. Credits and settlement continue to use prefunded mock tokens on Anvil. [Adapter implementation](services/api/agn/uniswap.py) · [Risk Lab UI](apps/web/app/ui/risk-lab.tsx) · [Uniswap v3 deployments](https://developers.uniswap.org/docs/protocols/v3/deployments/v3-ethereum-deployments) · [Price oracle documentation](https://developers.uniswap.org/docs/protocols/v3/concepts/price-oracles)
+
+Completed runs are available as an ordered JSON trace for browser playback and as SSE for event consumers. Both transports read the same stored event rows. [Replay endpoints](services/api/agn/simulations.py)
+
+[Uniswap developer feedback](FEEDBACK.md) is prepared for the [Agentic Markets partner submission](https://ethglobal.com/events/agenticmarkets/prizes).
+
 ## Demonstration
 
 1. Select **Create demo**, then open **Atlas** from Overview. Atlas has 300 mockUSDC of eligible collateral. Relay and Meridian can pledge capped amounts from their own custody positions.
