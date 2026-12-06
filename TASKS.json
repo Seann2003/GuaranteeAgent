@@ -1,0 +1,353 @@
+[
+  {
+    "id": "setup",
+    "title": "Bootstrap local tooling and draft the independent acceptance gate",
+    "dependencies": [],
+    "acceptance_ids": [
+      "A01",
+      "A15",
+      "A16"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run setup",
+      "npm run verify",
+      "python .agn/guard.py check base .agn/base-manifest.json"
+    ],
+    "evidence_paths": [
+      "PROGRESS.md",
+      "README.md",
+      "package-lock.json",
+      "services/api/requirements.lock",
+      "tests/acceptance/CONTRACT.md",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/build.log",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/acceptance-api.xml"
+    ]
+  },
+  {
+    "id": "custody",
+    "title": "Implement mock token deposits, prefunded liquidity and authorized collateral commitments",
+    "dependencies": [
+      "setup"
+    ],
+    "acceptance_ids": [
+      "A06",
+      "A07"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run verify",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "contracts/src/",
+      "contracts/test/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/foundry-unit.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/foundry-fuzz.xml"
+    ]
+  },
+  {
+    "id": "resolution",
+    "title": "Fund loans and settle partial repayment, full repayment and matured default on-chain",
+    "dependencies": [
+      "custody"
+    ],
+    "acceptance_ids": [
+      "A06",
+      "A07"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "contracts/test/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/foundry-unit.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/foundry-fuzz.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/foundry-invariant.xml"
+    ]
+  },
+  {
+    "id": "registry",
+    "title": "Persist demo organizations, agent identities and scoped access",
+    "dependencies": [
+      "resolution"
+    ],
+    "acceptance_ids": [
+      "A01",
+      "A02",
+      "A03"
+    ],
+    "complexity": "standard",
+    "status": "done",
+    "verification": [
+      "npm run demo",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "infra/migrations/versions/",
+      "services/api/tests/integration/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/backend-integration.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/acceptance-api.xml"
+    ]
+  },
+  {
+    "id": "profiles",
+    "title": "Show API-backed overview and agent detail states",
+    "dependencies": [
+      "registry"
+    ],
+    "acceptance_ids": [
+      "A03",
+      "A13"
+    ],
+    "complexity": "standard",
+    "status": "done",
+    "verification": [
+      "npm run lint",
+      "npm run typecheck",
+      "npm run demo"
+    ],
+    "evidence_paths": [
+      "apps/web/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/playwright.xml"
+    ]
+  },
+  {
+    "id": "planner",
+    "title": "Persist idempotent credit requests and implement the integer comparison planner",
+    "dependencies": [
+      "registry"
+    ],
+    "acceptance_ids": [
+      "A02",
+      "A04",
+      "A05"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "services/api/tests/unit/",
+      "services/api/tests/integration/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/backend-unit.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/acceptance-api.xml"
+    ]
+  },
+  {
+    "id": "compare",
+    "title": "Submit a credit request and inspect isolated, guarded and matched plans",
+    "dependencies": [
+      "profiles",
+      "planner"
+    ],
+    "acceptance_ids": [
+      "A04",
+      "A13"
+    ],
+    "complexity": "standard",
+    "status": "done",
+    "verification": [
+      "npm run demo",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "apps/web/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/playwright.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/acceptance-api.xml"
+    ]
+  },
+  {
+    "id": "reconcile",
+    "title": "Use authorized local transaction intents and persist confirmed settlement events",
+    "dependencies": [
+      "resolution",
+      "planner"
+    ],
+    "acceptance_ids": [
+      "A02",
+      "A06",
+      "A08"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run demo",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "services/api/tests/integration/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/financial-persistence.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/api.log"
+    ]
+  },
+  {
+    "id": "settlement",
+    "title": "Approve, fund, repay and settle through the browser using real receipts",
+    "dependencies": [
+      "compare",
+      "reconcile"
+    ],
+    "acceptance_ids": [
+      "A08",
+      "A13",
+      "A14"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run demo",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "test-results/verify-20261206T091645Z-e9w6ecdq/playwright.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/repaid.json",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/defaulted.json"
+    ]
+  },
+  {
+    "id": "cascade",
+    "title": "Run and persist deterministic hypothetical cascade traces and SSE replay",
+    "dependencies": [
+      "registry"
+    ],
+    "acceptance_ids": [
+      "A02",
+      "A09",
+      "A10",
+      "A12"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "test-results/verify-20261206T091645Z-e9w6ecdq/acceptance-api.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/research.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/research-123456.csv.txt",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/research-987654.csv.txt"
+    ]
+  },
+  {
+    "id": "replay",
+    "title": "Build Risk Lab inputs and accessible synchronized 2D replay",
+    "dependencies": [
+      "profiles",
+      "cascade"
+    ],
+    "acceptance_ids": [
+      "A09",
+      "A10",
+      "A12",
+      "A13"
+    ],
+    "complexity": "standard",
+    "status": "done",
+    "verification": [
+      "npm run demo",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "apps/web/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/playwright.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/mobile.png"
+    ]
+  },
+  {
+    "id": "scene",
+    "title": "Render procedural agents, vault, directed edges and actual event animations in 3D",
+    "dependencies": [
+      "replay",
+      "settlement"
+    ],
+    "acceptance_ids": [
+      "A11",
+      "A12",
+      "A13"
+    ],
+    "complexity": "standard",
+    "status": "done",
+    "verification": [
+      "npm run demo",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "apps/web/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/playwright.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/desktop-3d-claim.png"
+    ]
+  },
+  {
+    "id": "settings",
+    "title": "Persist demo reserve policy and finish mobile navigation",
+    "dependencies": [
+      "profiles",
+      "replay"
+    ],
+    "acceptance_ids": [
+      "A02",
+      "A13",
+      "A14"
+    ],
+    "complexity": "standard",
+    "status": "done",
+    "verification": [
+      "npm run demo",
+      "npm run verify"
+    ],
+    "evidence_paths": [
+      "services/api/tests/integration/",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/playwright.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/mobile.png"
+    ]
+  },
+  {
+    "id": "delivery",
+    "title": "Exercise clean setup, run all acceptance workflows and document criterion evidence",
+    "dependencies": [
+      "registry",
+      "scene",
+      "settings"
+    ],
+    "acceptance_ids": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16"
+    ],
+    "complexity": "critical",
+    "status": "done",
+    "verification": [
+      "npm run setup",
+      "npm run demo",
+      "npm run verify",
+      "python .agn/guard.py check gate .agn/gate-manifest.json"
+    ],
+    "evidence_paths": [
+      "README.md",
+      "PROGRESS.md",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/playwright.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/financial-persistence.xml",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/desktop-3d-claim.png",
+      "test-results/verify-20261206T091645Z-e9w6ecdq/mobile.png"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+# Independent final read-only product review
+
+Read AGENTS.md, PRODUCT_PLAN.md, ACCEPTANCE_CRITERIA.md, TASKS.json, PROGRESS.md, `.agn/COMPLETION.md` and `.agn/latest-verification.log`. Review code, tests, actual verification evidence, screenshots and documented launch instructions. You are a new read-only reviewer; do not edit files, run state-changing commands, deploy anything, or generate exploit code.
+
+Verify every A01–A16 criterion. Confirm no skipped or weakened required test, no fabricated financial data or mocked successful local-chain state, no claim of production safety, no exposed secrets, and no unresolved core features. Check ordinary correctness and defensive accounting, authorization and state transitions; look for incomplete integrations and mismatch between simulated and on-chain data. Confirm the independently run verification log covers the real local workflow rather than a trivial gate. Verify visual assets and accessible fallback against evidence. A passing gate is necessary but not sufficient.
+
+Return FAIL with specific actionable findings and acceptance IDs if anything material is incomplete, unsupported or incorrect. Return BLOCKED only for a genuine external prerequisite. Return PASS only when the entire defined local MVP is demonstrably complete. Do not rely solely on the builder's checkmarks or its completion summary. Output exactly the required JSON schema.

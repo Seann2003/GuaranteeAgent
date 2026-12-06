@@ -1,0 +1,31 @@
+{
+  "name": "agn-local",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "npm@11.19.0",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "setup": "python scripts/setup.py",
+    "dev": "python scripts/local.py dev",
+    "demo": "python scripts/local.py demo",
+    "chain": "python scripts/local.py chain",
+    "infra": "python scripts/local.py infra",
+    "migrate": "python scripts/local.py migrate",
+    "seed": "python scripts/local.py seed",
+    "verify": "bash scripts/verify.sh",
+    "lint": "npm run lint -w @agn/web",
+    "typecheck": "npm run typecheck -w @agn/web",
+    "build": "npm run build -w @agn/web",
+    "test:browser": "playwright test --config tests/acceptance/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "viem": "2.58.10"
+  }
+}
