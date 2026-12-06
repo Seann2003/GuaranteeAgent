@@ -136,3 +136,5 @@ thead th { color: var(--muted); font-size: .8rem; }
 @media (max-width: 580px) {
   .scene-event { top: 3.8rem; right: .6rem; }
 }
+
+.market-reference > * + * { margin-top: .55rem; }

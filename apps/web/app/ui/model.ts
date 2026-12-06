@@ -33,7 +33,15 @@ export type Metrics = {
   propagationRounds: number; defaultCount: number; portfolioCreditBaseUnits: string;
   defaultedPrincipalBaseUnits: string; recoveryBaseUnits: string; lossBaseUnits: string;
 };
-export type Run = { id: string; status: string; metrics: Metrics; edges: Edge[]; comparisons: Record<Method, Metrics> };
+export type MarketReference = {
+  protocol: "Uniswap v3"; pair: string; chainId: number; pool: string; blockNumber: string;
+  timestamp: number; previousPriceBaseUnits: string; currentPriceBaseUnits: string;
+  changeBps: number; scenarioShockBps: number;
+};
+export type Run = {
+  id: string; status: string; metrics: Metrics; edges: Edge[]; comparisons: Record<Method, Metrics>;
+  inputs: { marketReference?: MarketReference };
+};
 export type Dependency = { providerId: string; dependentId: string; costBaseUnits: string };
 
 export function money(amount: string) {
@@ -64,10 +72,6 @@ export async function api<T>(path: string, session: Session | null, options?: Re
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw new Error(typeof body.detail === "string" ? body.detail : "Request failed (" + response.status + "). Check the input and try again.");
-  }
-  if (response.headers.get("content-type")?.includes("text/event-stream")) {
-    const body = await response.text();
-    return body.split(/\r?\n/).filter(line => line.startsWith("data:")).map(line => JSON.parse(line.slice(5))) as T;
   }
   return response.json();
 }
