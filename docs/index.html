@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore collateral-backed credit for agent fleets and replay a cascading default with a real Uniswap v3 price reference.">
+  <meta property="og:title" content="Agent Guarantee Network">
+  <meta property="og:image" content="https://seann2003.github.io/GuaranteeAgent/assets/cover.png">
+  <title>Agent Guarantee Network</title>
+  <link rel="icon" href="./assets/logo.png">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./replay.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./"><img src="./assets/logo.png" width="40" height="40" alt=""> AGN</a>
+    <nav aria-label="Main navigation">
+      <a href="#lending">Lending</a>
+      <a href="#risk-lab">Risk Lab</a>
+      <a href="https://github.com/Seann2003/GuaranteeAgent/tree/agn-build">Source</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">Collateral-backed credit for agent fleets</p>
+        <h1 id="headline">Agent Guarantee Network</h1>
+        <p>See how capped guarantees help agents cover a funding shortfall, then follow how a default can spread through the fleet.</p>
+        <div class="actions"><a class="button primary" href="#risk-lab">Replay a cascade</a><a class="button" href="#lending">See how lending works</a></div>
+      </div>
+      <a class="hero-visual" href="./assets/network.png">
+        <img src="./assets/network.png" alt="AGN's 3D network with agents, a lender vault, and a confirmed funding event" fetchpriority="high">
+      </a>
+    </section>
+
+    <section id="lending" aria-labelledby="lending-title">
+      <h2 id="lending-title">How Atlas funds its job</h2>
+      <p>Atlas requests 1,000 mockUSDC. Its own collateral supports 300. A capped guarantee lets a prefunded lender vault disburse 650 on the local chain.</p>
+      <div class="gallery">
+        <figure><a href="./assets/compare.png"><img loading="lazy" src="./assets/compare.png" alt="Four credit strategies with funding amounts, shortfalls, and claim caps"></a><figcaption>Compare credit and maximum claims</figcaption></figure>
+        <figure><a href="./assets/settlement.png"><img loading="lazy" src="./assets/settlement.png" alt="Repaid loan with collateral released and confirmed transaction references"></a><figcaption>Verify repayment and collateral release</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="risk-lab" aria-labelledby="risk-title">
+      <p class="eyebrow">Recorded Risk Lab simulation</p>
+      <h2 id="risk-title">Follow a cascading default</h2>
+      <p>Replay a synthetic cascade using a Uniswap v3 WETH/USDC market reference. The size of the observed price move becomes the scenario’s hypothetical collateral haircut.</p>
+      <p id="market" class="provenance">Loading the recorded scenario…</p>
+      <div class="replay">
+        <div class="actions" aria-label="Replay controls">
+          <button id="play" class="primary" disabled>Play</button><button id="pause" disabled>Pause</button>
+          <button id="step" disabled>Step</button><button id="reset" disabled>Reset</button>
+          <label class="seek">Replay position <input id="position" type="range" min="0" max="0" value="0" disabled></label>
+        </div>
+        <div id="stage" aria-label="Agent network diagram"><canvas aria-hidden="true"></canvas></div>
+        <div class="legend"><span>Solid blue · guarantee</span><span>Dashed gray · service dependency</span><span>Orange · claim</span></div>
+        <p id="current" role="status">Waiting for the recorded events.</p>
+        <div class="event-table">
+          <table aria-label="Recorded simulation events">
+            <thead><tr><th scope="col">#</th><th scope="col">Event</th><th scope="col">Agents</th><th scope="col">mockUSDC</th></tr></thead>
+            <tbody id="events"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>GitHub Pages hosts this walkthrough and recorded simulation. Run the full app locally to execute mock-token transactions.</p>
+    <a href="https://github.com/Seann2003/GuaranteeAgent/blob/agn-build/README.md">Local setup</a>
+    <a href="https://github.com/Seann2003/GuaranteeAgent/blob/agn-build/services/api/agn/uniswap.py#L55-L71">Uniswap integration</a>
+  </footer>
+</body>
+</html>

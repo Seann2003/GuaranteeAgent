@@ -1,0 +1,300 @@
+{
+  "agents": [
+    "Atlas",
+    "Relay",
+    "Meridian",
+    "Beacon",
+    "Quartz",
+    "Vector"
+  ],
+  "metrics": {
+    "defaultCount": 3,
+    "lossBaseUnits": "2321800",
+    "propagationRounds": 2,
+    "recoveryBaseUnits": "1103678200",
+    "portfolioCreditBaseUnits": "2201000000",
+    "defaultedPrincipalBaseUnits": "1106000000"
+  },
+  "market": {
+    "protocol": "Uniswap v3",
+    "pair": "WETH/USDC",
+    "chainId": 1,
+    "factory": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+    "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+    "feeTier": 500,
+    "blockNumber": "26571654",
+    "blockHash": "0xec5d8c018c2ea411ba4b5d58443b76732abb5aced3d1ade37a01bc504d2f2bee",
+    "timestamp": 1796566103,
+    "windowSeconds": 3600,
+    "previousPriceBaseUnits": "1428069930",
+    "currentPriceBaseUnits": "1422641503",
+    "changeBps": -38,
+    "scenarioShockBps": 38
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "LOAN_FUNDED",
+      "amountBaseUnits": "374000000",
+      "round": 0,
+      "from": null,
+      "to": "Atlas"
+    },
+    {
+      "seq": 2,
+      "type": "LOAN_FUNDED",
+      "amountBaseUnits": "361000000",
+      "round": 0,
+      "from": null,
+      "to": "Relay"
+    },
+    {
+      "seq": 3,
+      "type": "LOAN_FUNDED",
+      "amountBaseUnits": "371000000",
+      "round": 0,
+      "from": null,
+      "to": "Meridian"
+    },
+    {
+      "seq": 4,
+      "type": "LOAN_FUNDED",
+      "amountBaseUnits": "386000000",
+      "round": 0,
+      "from": null,
+      "to": "Beacon"
+    },
+    {
+      "seq": 5,
+      "type": "LOAN_FUNDED",
+      "amountBaseUnits": "376000000",
+      "round": 0,
+      "from": null,
+      "to": "Quartz"
+    },
+    {
+      "seq": 6,
+      "type": "LOAN_FUNDED",
+      "amountBaseUnits": "333000000",
+      "round": 0,
+      "from": null,
+      "to": "Vector"
+    },
+    {
+      "seq": 7,
+      "type": "MARKET_SHOCK",
+      "amountBaseUnits": "0",
+      "round": 0,
+      "from": null,
+      "to": null
+    },
+    {
+      "seq": 8,
+      "type": "AGENT_DEFAULTED",
+      "amountBaseUnits": "0",
+      "round": 0,
+      "from": "Atlas",
+      "to": null
+    },
+    {
+      "seq": 9,
+      "type": "GUARANTEE_CLAIMED",
+      "amountBaseUnits": "20000000",
+      "round": 0,
+      "from": "Relay",
+      "to": "Atlas"
+    },
+    {
+      "seq": 10,
+      "type": "GUARANTEE_CLAIMED",
+      "amountBaseUnits": "145000000",
+      "round": 0,
+      "from": "Meridian",
+      "to": "Atlas"
+    },
+    {
+      "seq": 11,
+      "type": "RECOVERY_RECORDED",
+      "amountBaseUnits": "373205800",
+      "round": 0,
+      "from": "Atlas",
+      "to": null
+    },
+    {
+      "seq": 12,
+      "type": "LOSS_RECORDED",
+      "amountBaseUnits": "794200",
+      "round": 0,
+      "from": "Atlas",
+      "to": null
+    },
+    {
+      "seq": 13,
+      "type": "DEPENDENCY_COST",
+      "amountBaseUnits": "900000000",
+      "round": 0,
+      "from": "Atlas",
+      "to": "Relay"
+    },
+    {
+      "seq": 14,
+      "type": "AGENT_DEFAULTED",
+      "amountBaseUnits": "0",
+      "round": 1,
+      "from": "Relay",
+      "to": null
+    },
+    {
+      "seq": 15,
+      "type": "GUARANTEE_CLAIMED",
+      "amountBaseUnits": "20000000",
+      "round": 1,
+      "from": "Meridian",
+      "to": "Relay"
+    },
+    {
+      "seq": 16,
+      "type": "GUARANTEE_CLAIMED",
+      "amountBaseUnits": "145000000",
+      "round": 1,
+      "from": "Beacon",
+      "to": "Relay"
+    },
+    {
+      "seq": 17,
+      "type": "RECOVERY_RECORDED",
+      "amountBaseUnits": "360255200",
+      "round": 1,
+      "from": "Relay",
+      "to": null
+    },
+    {
+      "seq": 18,
+      "type": "LOSS_RECORDED",
+      "amountBaseUnits": "744800",
+      "round": 1,
+      "from": "Relay",
+      "to": null
+    },
+    {
+      "seq": 19,
+      "type": "DEPENDENCY_COST",
+      "amountBaseUnits": "900000000",
+      "round": 1,
+      "from": "Relay",
+      "to": "Meridian"
+    },
+    {
+      "seq": 20,
+      "type": "AGENT_DEFAULTED",
+      "amountBaseUnits": "0",
+      "round": 2,
+      "from": "Meridian",
+      "to": null
+    },
+    {
+      "seq": 21,
+      "type": "GUARANTEE_CLAIMED",
+      "amountBaseUnits": "20000000",
+      "round": 2,
+      "from": "Beacon",
+      "to": "Meridian"
+    },
+    {
+      "seq": 22,
+      "type": "GUARANTEE_CLAIMED",
+      "amountBaseUnits": "145000000",
+      "round": 2,
+      "from": "Quartz",
+      "to": "Meridian"
+    },
+    {
+      "seq": 23,
+      "type": "RECOVERY_RECORDED",
+      "amountBaseUnits": "370217200",
+      "round": 2,
+      "from": "Meridian",
+      "to": null
+    },
+    {
+      "seq": 24,
+      "type": "LOSS_RECORDED",
+      "amountBaseUnits": "782800",
+      "round": 2,
+      "from": "Meridian",
+      "to": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "Atlas",
+      "to": "Relay",
+      "type": "dependency"
+    },
+    {
+      "from": "Relay",
+      "to": "Meridian",
+      "type": "dependency"
+    },
+    {
+      "from": "Relay",
+      "to": "Atlas",
+      "type": "guarantee"
+    },
+    {
+      "from": "Meridian",
+      "to": "Atlas",
+      "type": "guarantee"
+    },
+    {
+      "from": "Meridian",
+      "to": "Relay",
+      "type": "guarantee"
+    },
+    {
+      "from": "Beacon",
+      "to": "Relay",
+      "type": "guarantee"
+    },
+    {
+      "from": "Beacon",
+      "to": "Meridian",
+      "type": "guarantee"
+    },
+    {
+      "from": "Quartz",
+      "to": "Meridian",
+      "type": "guarantee"
+    },
+    {
+      "from": "Quartz",
+      "to": "Beacon",
+      "type": "guarantee"
+    },
+    {
+      "from": "Vector",
+      "to": "Beacon",
+      "type": "guarantee"
+    },
+    {
+      "from": "Vector",
+      "to": "Quartz",
+      "type": "guarantee"
+    },
+    {
+      "from": "Atlas",
+      "to": "Quartz",
+      "type": "guarantee"
+    },
+    {
+      "from": "Atlas",
+      "to": "Vector",
+      "type": "guarantee"
+    },
+    {
+      "from": "Relay",
+      "to": "Vector",
+      "type": "guarantee"
+    }
+  ]
+}

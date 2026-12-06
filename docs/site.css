@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --surface: #101c29;
+  --line: #2c4054;
+  --mint: #82e9c9;
+  --muted: #b0c2d4;
+  color: #edf6ff;
+  background: #0a131e;
+  font: 17px/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header, main, footer { max-width: 1190px; margin: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.site-header, nav, .brand, .actions, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.site-header { justify-content: space-between; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.brand { gap: .35rem; color: #edf6ff; font-weight: 800; letter-spacing: .08em; }
+nav a, .brand { text-decoration: none; }
+a { color: var(--mint); text-underline-offset: .17em; }
+main { padding-bottom: 4rem; }
+main > section { margin-top: clamp(2.65rem, 6vw, 5rem); }
+h1, h2, p { margin: 0 0 .8rem; }
+h1, h2 { line-height: 1.09; letter-spacing: -.045em; }
+h1 { font-size: clamp(3rem, 6.4vw, 5.8rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+p, figcaption { color: var(--muted); }
+main > section > p { max-width: 76ch; }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.15rem, 4vw, 3.5rem); }
+.eyebrow { color: var(--mint); font-size: .84rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.hero-visual, figure, .replay { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.hero-visual { box-shadow: 0 0 4rem #2b5a5540; }
+figure img, .hero-visual img { display: block; width: 100%; height: auto; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.2rem; }
+figcaption { padding: .75rem 1rem; font-size: .92rem; }
+button, .button { min-height: 44px; padding: .57rem .85rem; font: inherit; font-weight: 650; border: 1px solid #426079; border-radius: .55rem; background: #1a2b3d; color: #f0f6ff; text-decoration: none; cursor: pointer; }
+.primary { background: var(--mint); border-color: var(--mint); color: #0b2b24; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.actions { gap: .55rem; margin-top: 1.2rem; }
+.replay { padding: clamp(.7rem, 2vw, 1.3rem); }
+.replay .actions { margin: 0 0 .9rem; }
+.seek { display: grid; flex: 1; min-width: 180px; color: var(--muted); gap: .25rem; }
+input { accent-color: var(--mint); }
+#stage { position: relative; aspect-ratio: 2 / 1; min-height: 340px; background: radial-gradient(ellipse, #142837, #0b1520 70%); border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
+#stage canvas { width: 100%; height: 100%; position: absolute; inset: 0; }
+.node { position: absolute; transform: translate(-50%, -50%); display: grid; place-content: center; text-align: center; min-width: 74px; min-height: 55px; padding: .32rem .48rem; border: 1px solid #4f9a88; border-radius: .65rem; background: #16352f; color: #a9f1d9; font-size: .82rem; font-weight: 700; }
+.node[data-state="default"] { color: #ffb4a8; background: #44242e; border-color: #dc745d; }
+.node[data-state="active"] { color: #fff0d1; border-color: #ffc08b; }
+.node.vault { border-color: #8d79d4; background: #2c2548; color: #e0d4ff; }
+.legend { color: var(--muted); display: flex; flex-wrap: wrap; gap: .45rem 1rem; font-size: .85rem; margin-block: .65rem; }
+#current { font-weight: 700; color: #edf6ff; }
+.provenance { color: var(--mint); }
+.event-table { max-height: 15rem; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+th, td { text-align: left; padding: .42rem .5rem; border-bottom: 1px solid var(--line); }
+thead { position: sticky; top: 0; background: var(--surface); }
+[aria-current="true"] { color: var(--mint); background: #203c3b; }
+footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; }
+footer p { margin: 0; flex: 1 1 36ch; }
+@media (max-width: 770px) {
+  .hero, .gallery { grid-template-columns: 1fr; }
+  #stage { min-height: 300px; aspect-ratio: 1.2; }
+  .node { min-width: 62px; min-height: 47px; font-size: .76rem; }
+  th, td { padding: .35rem .24rem; }
+}

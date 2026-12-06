@@ -2,6 +2,8 @@
 
 AGN is a local mock-token cross-guarantee network for an agent fleet. The demo includes prefunded lending, capped collateral commitments, settlement on Anvil, and a separate synthetic Risk Lab.
 
+The [GitHub Pages walkthrough](https://seann2003.github.io/GuaranteeAgent/) includes dashboard screenshots and a replay of a recorded Uniswap-backed scenario. The local stack below runs the full lending application.
+
 ## Local setup
 
 Use Node.js 24 with npm 11, Python 3.12, Git with Bash, and Foundry with `forge` and `anvil` on PATH. The bootstrap was exercised on Windows x64 with Node 24.20.0, npm 11.19.0, Python 3.12.10, Git Bash, Foundry 1.10.1 and PostgreSQL 17.12. Use the current repo as the working directory. On Windows, use Git Bash for the verification shell or invoke `npm.cmd run verify` from PowerShell with Git Bash on PATH.
