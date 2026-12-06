@@ -2,7 +2,7 @@
 
 AGN is a local mock-token cross-guarantee network for an agent fleet. The demo includes prefunded lending, capped collateral commitments, settlement on Anvil, and a separate synthetic Risk Lab.
 
-The [GitHub Pages walkthrough](https://seann2003.github.io/GuaranteeAgent/) includes dashboard screenshots and a replay of a recorded Uniswap-backed scenario. The local stack below runs the full lending application.
+The [public demo entry point](https://seann2003.github.io/GuaranteeAgent/) opens the original dashboard backed by a running local stack. The preview depends on its host and tunnel staying online. A [recorded walkthrough](https://seann2003.github.io/GuaranteeAgent/walkthrough.html) is available independently.
 
 ## Local setup
 
